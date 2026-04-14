@@ -1,0 +1,72 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_claude-sonnet-4.6_7sggvboa/repo  (read & edit files here)
+- Docker container: bugbash-871555e9  (test here, repo mounted at /repo)
+
+## Problem Statement
+## RST table output lost its header separator after recent update
+
+Hi, I just upgraded prettytable and noticed that my RST-formatted tables look wrong now. The header row used to be visually distinct from the data rows — there was a line of equals signs (`===`) under the column names that separated them from the data. Now it's just dashes (`---`) everywhere, making the header row indistinguishable from regular data rows.
+
+Here's what I see now:
+
+```
++------+------+
+| Name | City |
++------+------+
+| Alice| NYC  |
++------+------+
+| Bob  | LA   |
++------+------+
+```
+
+But it used to look like:
+
+```
++------+------+
+| Name | City |
++======+======+
+| Alice| NYC  |
++------+------+
+| Bob  | LA   |
++------+------+
+```
+
+The `======` line after the header is gone. This actually matters because when I paste these tables into my Sphinx documentation, the RST parser can't tell which row is the header anymore and it messes up the rendering.
+
+I create the table, call `set_style(TableStyle.RST)`, and then `get_string()`. Nothing special in my workflow.
+
+I'm on Python 3.10, Linux. Maybe something changed in a dependency? Or maybe the character encoding got messed up somehow? I tried setting the encoding manually but that didn't help.
+
+This is a pretty critical issue for anyone using prettytable to generate RST documentation.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-871555e9 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_claude-sonnet-4.6_7sggvboa/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-871555e9 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_header_uses_equals tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_claude-sonnet-4.6_7sggvboa/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_claude-sonnet-4.6_7sggvboa/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-871555e9 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_header_uses_equals tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_claude-sonnet-4.6_7sggvboa/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

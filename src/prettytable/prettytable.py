@@ -1749,7 +1749,7 @@ class PrettyTable:
         self.junction_char = "+"
         self.horizontal_char = "-"
         self._horizontal_align_char = None
-        self.header_horizontal_char = self.horizontal_char
+        self.header_horizontal_char = "="
 
     def _set_default_style(self) -> None:
         self.header = True

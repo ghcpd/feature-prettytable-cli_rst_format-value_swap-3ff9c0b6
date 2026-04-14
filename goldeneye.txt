@@ -1,0 +1,1241 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `dc5d7ce1-b444-4e44-b87e-1f6524288efb`  
+> - **Started:** 4/14/2026, 11:05:46 AM  
+> - **Duration:** 1m 18s  
+> - **Exported:** 4/14/2026, 11:07:05 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_483b07d0.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_483b07d0.txt.**
+
+/tmp/prompt_483b07d0.txt
+
+<details>
+<summary>73 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo  (read & edit files here)
+8. - Docker container: bugbash-66323679  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## RST table output lost its header separator after recent update
+12. 
+13. Hi, I just upgraded prettytable and noticed that my RST-formatted tables look wrong now. The header row used to be visually distinct from the data rows — there was a line of equals signs (`===`) under the column names that separated them from the data. Now it's just dashes (`---`) everywhere, making the header row indistinguishable from regular data rows.
+14. 
+15. Here's what I see now:
+16. 
+17. ```
+18. +------+------+
+19. | Name | City |
+20. +------+------+
+21. | Alice| NYC  |
+22. +------+------+
+23. | Bob  | LA   |
+24. +------+------+
+25. ```
+26. 
+27. But it used to look like:
+28. 
+29. ```
+30. +------+------+
+31. | Name | City |
+32. +======+======+
+33. | Alice| NYC  |
+34. +------+------+
+35. | Bob  | LA   |
+36. +------+------+
+37. ```
+38. 
+39. The `======` line after the header is gone. This actually matters because when I paste these tables into my Sphinx documentation, the RST parser can't tell which row is the header anymore and it messes up the rendering.
+40. 
+41. I create the table, call `set_style(TableStyle.RST)`, and then `get_string()`. Nothing special in my workflow.
+42. 
+43. I'm on Python 3.10, Linux. Maybe something changed in a dependency? Or maybe the character encoding got messed up somehow? I tried setting the encoding manually but that didn't help.
+44. 
+45. This is a pretty critical issue for anyone using prettytable to generate RST documentation.
+46. 
+47. ## Setup (if needed)
+48. ```bash
+49. docker exec bugbash-66323679 bash -c "cd /repo && pip install -e ."
+50. ```
+51. 
+52. ## Testing
+53. Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo are immediately visible
+54. in the container. No sync step is needed.
+55. ```bash
+56. docker exec bugbash-66323679 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_header_uses_equals tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+57. ```
+58. 
+59. ## Workflow
+60. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo.
+61.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+62. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+63. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo.
+64. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+65.    docker exec bugbash-66323679 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_header_uses_equals tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+66. 5. **Iterate** until all tests pass.
+67. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo && git diff` to output the final patch.
+68. 
+69. IMPORTANT:
+70. - Only modify files necessary to fix the bug.
+71. - Do NOT refactor or change unrelated code.
+72. - Ensure ALL existing tests still pass.
+73.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `bash`
+
+**Check repo status**
+
+$ git --no-pager status --short && echo '---' && git --no-pager diff --stat
+
+```
+?? final_prompt.txt
+---
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it to the RST rendering path and am tracing where the header border character gets chosen.
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `sql`
+
+**Create task todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Create task todo",
+  "query": "INSERT INTO todos (id, title, description, status) VALUES ('fix-rst-header-separator', 'Fix RST header separator', 'Investigate RST style rendering regression and patch the minimal source change, then validate with targeted tests.', 'in_progress');"
+}
+```
+
+</details>
+
+```
+1 row(s) inserted. Last inserted row ID: 1.
+```
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "RST|TableStyle\\.RST|reStructured|rst",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>24 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:70:    RST = 17
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:257:        start - index of first data row to include in output
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:561:    # Firstly, in the property setters defined in the ATTRIBUTE MANAGEMENT section.
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:727:                or (bits[1][-1] == "f" and bits[1].rstrip("f").isdigit())
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1057:        start - index of first data row to include in output"""
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1719:        elif style == TableStyle.RST:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1720:            self._set_rst_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1741:    def _set_rst_style(self) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2004:        if out_format == "rst":
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2005:            return self.get_rst_string(**kwargs)
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2009:            "Must be one of: text, html, json, csv, latex, mediawiki or rst"
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2197:        start - index of first data row to include in output
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2572:    # RST STRING METHODS         #
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2575:    def get_rst_string(self, **kwargs) -> str:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2576:        """Return string representation of reStructuredText formatted table.
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2578:        Temporarily applies RST style, generates the string output, and then
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2602:        self.set_style(TableStyle.RST)
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2618:        Keyword arguments are first interpreted as table formatting options, and
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2658:        Keyword arguments are first interpreted as table formatting options, and
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2704:        start - index of first data row to include in output
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2919:        start - index of first data row to include in output
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/__main__.py:29:    "rst": TableStyle.RST,
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/__main__.py:33:FORMAT_OPTIONS = ["text", "html", "json", "csv", "latex", "mediawiki", "rst"]
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/__main__.py:45:    has_header - whether the first row contains field names
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo**
+
+"src/**/*.py" in /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/__init__.py
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/colortable.py
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/_version.py
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/__main__.py
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py (lines 1670-1775)
+
+<details>
+<summary>106 lines</summary>
+
+```
+1670. 
+1671.     @escape_data.setter
+1672.     def escape_data(self, val: bool) -> None:
+1673.         self._validate_option("escape_data", val)
+1674.         self._escape_data = val
+1675. 
+1676.     @property
+1677.     def break_on_hyphens(self) -> bool:
+1678.         """Break longlines on hyphens (True or False)"""
+1679.         return self._break_on_hyphens
+1680. 
+1681.     @break_on_hyphens.setter
+1682.     def break_on_hyphens(self, val: bool) -> None:
+1683.         self._validate_option("break_on_hyphens", val)
+1684.         self._break_on_hyphens = val
+1685. 
+1686.     ##############################
+1687.     # OPTION MIXER               #
+1688.     ##############################
+1689. 
+1690.     def _get_options(self, kwargs: Mapping[str, Any]) -> OptionsType:
+1691.         options: dict[str, Any] = {}
+1692.         for option in self._options:
+1693.             if option in kwargs:
+1694.                 self._validate_option(option, kwargs[option])
+1695.                 options[option] = kwargs[option]
+1696.             else:
+1697.                 options[option] = getattr(self, option)
+1698.         return cast(OptionsType, options)
+1699. 
+1700.     ##############################
+1701.     # PRESET STYLE LOGIC         #
+1702.     ##############################
+1703. 
+1704.     def set_style(self, style: TableStyle) -> None:
+1705.         self._set_default_style()
+1706.         self._style = style
+1707.         if style == TableStyle.MSWORD_FRIENDLY:
+1708.             self._set_msword_style()
+1709.         elif style == TableStyle.PLAIN_COLUMNS:
+1710.             self._set_columns_style()
+1711.         elif style == TableStyle.MARKDOWN:
+1712.             self._set_markdown_style()
+1713.         elif style == TableStyle.ORGMODE:
+1714.             self._set_orgmode_style()
+1715.         elif style == TableStyle.DOUBLE_BORDER:
+1716.             self._set_double_border_style()
+1717.         elif style == TableStyle.SINGLE_BORDER:
+1718.             self._set_single_border_style()
+1719.         elif style == TableStyle.RST:
+1720.             self._set_rst_style()
+1721.         elif style == TableStyle.RANDOM:
+1722.             self._set_random_style()
+1723.         elif style != TableStyle.DEFAULT:
+1724.             msg = "Invalid pre-set style"
+1725.             raise ValueError(msg)
+1726. 
+1727.     def _set_orgmode_style(self) -> None:
+1728.         self.orgmode = True
+1729. 
+1730.     def _set_markdown_style(self) -> None:
+1731.         self.header = True
+1732.         self.border = True
+1733.         self._hrules = HRuleStyle.HEADER
+1734.         self.padding_width = 1
+1735.         self.left_padding_width = 1
+1736.         self.right_padding_width = 1
+1737.         self.vertical_char = "|"
+1738.         self.junction_char = "|"
+1739.         self._horizontal_align_char = ":"
+1740. 
+1741.     def _set_rst_style(self) -> None:
+1742.         self.header = True
+1743.         self.border = True
+1744.         self._hrules = HRuleStyle.ALL
+1745.         self.padding_width = 1
+1746.         self.left_padding_width = 1
+1747.         self.right_padding_width = 1
+1748.         self.vertical_char = "|"
+1749.         self.junction_char = "+"
+1750.         self.horizontal_char = "-"
+1751.         self._horizontal_align_char = None
+1752.         self.header_horizontal_char = self.horizontal_char
+1753. 
+1754.     def _set_default_style(self) -> None:
+1755.         self.header = True
+1756.         self.border = True
+1757.         self._hrules = HRuleStyle.FRAME
+1758.         self._vrules = VRuleStyle.ALL
+1759.         self.padding_width = 1
+1760.         self.left_padding_width = 1
+1761.         self.right_padding_width = 1
+1762.         self.vertical_char = "|"
+1763.         self.horizontal_char = "-"
+1764.         self._horizontal_align_char = None
+1765.         self.header_horizontal_char = None
+1766.         self.junction_char = "+"
+1767.         self._top_junction_char = None
+1768.         self._bottom_junction_char = None
+1769.         self._right_junction_char = None
+1770.         self._left_junction_char = None
+1771.         self._top_right_junction_char = None
+1772.         self._top_left_junction_char = None
+1773.         self._bottom_right_junction_char = None
+1774.         self._bottom_left_junction_char = None
+1775.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py (lines 2520-2675)
+
+<details>
+<summary>156 lines</summary>
+
+```
+2520.                 )
+2521.                 if options["border"] or options["preserve_internal_border"]:
+2522.                     if options["vrules"] == VRuleStyle.ALL:
+2523.                         bits[y].append(self.vertical_char)
+2524.                     else:
+2525.                         bits[y].append(" ")
+2526. 
+2527.         # If only preserve_internal_border is true, then we just appended
+2528.         # a vertical character at the end when we wanted a space
+2529.         if not options["border"] and options["preserve_internal_border"]:
+2530.             bits[-1].pop()
+2531.             bits[-1].append(" ")
+2532. 
+2533.         # If vrules is FRAME, then we just appended a space at the end
+2534.         # of the last field, when we really want a vertical character
+2535.         for y in range(row_height):
+2536.             if options["border"] and options["vrules"] == VRuleStyle.FRAME:
+2537.                 bits[y].pop()
+2538.                 bits[y].append(options["vertical_char"])
+2539. 
+2540.         if options["border"] and options["hrules"] == HRuleStyle.ALL:
+2541.             bits[row_height - 1].append("\n")
+2542.             bits[row_height - 1].append(hrule)
+2543. 
+2544.         bits_str = ["".join(bits_y) for bits_y in bits]
+2545.         return "\n".join(bits_str)
+2546. 
+2547.     def paginate(self, page_length: int = 58, line_break: str = "\f", **kwargs) -> str:
+2548.         """Return string representation of table split into pages.
+2549. 
+2550.         Arguments:
+2551. 
+2552.         page_length - number of rows per page (default: 58)
+2553.         line_break - string used to separate pages (default: "\f" form feed)
+2554.         **kwargs - additional keyword arguments passed to get_string() method,
+2555.             such as title, fields, header, border, etc.
+2556. 
+2557.         The table is split into pages of the specified length, with each page
+2558.         separated by the line_break character. All formatting options available
+2559.         in get_string() can be used via kwargs."""
+2560.         pages: list[str] = []
+2561.         kwargs["start"] = kwargs.get("start", 0)
+2562.         true_end = kwargs.get("end", self.rowcount)
+2563.         while True:
+2564.             kwargs["end"] = min(kwargs["start"] + page_length, true_end)
+2565.             pages.append(self.get_string(**kwargs))
+2566.             if kwargs["end"] == true_end:
+2567.                 break
+2568.             kwargs["start"] += page_length
+2569.         return line_break.join(pages)
+2570. 
+2571.     ##############################
+2572.     # RST STRING METHODS         #
+2573.     ##############################
+2574. 
+2575.     def get_rst_string(self, **kwargs) -> str:
+2576.         """Return string representation of reStructuredText formatted table.
+2577. 
+2578.         Temporarily applies RST style, generates the string output, and then
+2579.         restores the original table style to avoid side effects.
+2580. 
+2581.         Keyword arguments are passed through to get_string().
+2582.         """
+2583.         import copy
+2584. 
+2585.         saved_style = self._style
+2586.         saved_attrs = {}
+2587.         for attr in (
+2588.             "_hrules",
+2589.             "_header",
+2590.             "_border",
+2591.             "_padding_width",
+2592.             "_left_padding_width",
+2593.             "_right_padding_width",
+2594.             "_vertical_char",
+2595.             "_horizontal_char",
+2596.             "_horizontal_align_char",
+2597.             "_header_horizontal_char",
+2598.             "_junction_char",
+2599.         ):
+2600.             saved_attrs[attr] = copy.copy(getattr(self, attr))
+2601. 
+2602.         self.set_style(TableStyle.RST)
+2603.         result = self.get_string(**kwargs)
+2604. 
+2605.         # Restore original style state
+2606.         self._style = saved_style
+2607.         for attr, value in saved_attrs.items():
+2608.             setattr(self, attr, value)
+2609. 
+2610.         return result
+2611. 
+2612.     ##############################
+2613.     # CSV STRING METHODS         #
+2614.     ##############################
+2615.     def get_csv_string(self, **kwargs) -> str:
+2616.         """Return string representation of CSV formatted table in the current state
+2617. 
+2618.         Keyword arguments are first interpreted as table formatting options, and
+2619.         then any unused keyword arguments are passed to csv.writer(). For
+2620.         example, get_csv_string(header=False, delimiter='\t') would use
+2621.         header as a PrettyTable formatting option (skip the header row) and
+2622.         delimiter as a csv.writer keyword argument.
+2623.         """
+2624.         import csv
+2625. 
+2626.         options = self._get_options(kwargs)
+2627.         csv_options = {
+2628.             key: value for key, value in kwargs.items() if key not in options
+2629.         }
+2630.         csv_buffer = io.StringIO()
+2631.         csv_writer = csv.writer(csv_buffer, **csv_options)
+2632. 
+2633.         if options.get("header"):
+2634.             if options["fields"]:
+2635.                 csv_writer.writerow(
+2636.                     [f for f in self._field_names if f in options["fields"]]
+2637.                 )
+2638.             else:
+2639.                 csv_writer.writerow(self._field_names)
+2640. 
+2641.         rows = self._format_rows(self._get_rows(options))
+2642.         if options["fields"]:
+2643.             rows = [
+2644.                 [d for f, d in zip(self._field_names, row) if f in options["fields"]]
+2645.                 for row in rows
+2646.             ]
+2647.         for row in rows:
+2648.             csv_writer.writerow(row)
+2649. 
+2650.         return csv_buffer.getvalue()
+2651. 
+2652.     ##############################
+2653.     # JSON STRING METHODS        #
+2654.     ##############################
+2655.     def get_json_string(self, **kwargs) -> str:
+2656.         """Return string representation of JSON formatted table in the current state
+2657. 
+2658.         Keyword arguments are first interpreted as table formatting options, and
+2659.         then any unused keyword arguments are passed to json.dumps(). For
+2660.         example, get_json_string(header=False, indent=2) would use header as
+2661.         a PrettyTable formatting option (skip the header row) and indent as a
+2662.         json.dumps keyword argument.
+2663.         """
+2664.         import json
+2665. 
+2666.         options = self._get_options(kwargs)
+2667.         json_options: dict[str, Any] = {
+2668.             "indent": 4,
+2669.             "separators": (",", ": "),
+2670.             "sort_keys": True,
+2671.         }
+2672.         json_options.update(
+2673.             {key: value for key, value in kwargs.items() if key not in options}
+2674.         )
+2675.         objects: list[list[str] | dict[str, Any]] = []
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "header.*char|junction_char|horizontal_char|vertical_char|hrules|VRuleStyle|HRuleStyle",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 300
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (51.5 KB). Saved to: /tmp/copilot-tool-output-1776164768208-ezv3nn.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:49:class HRuleStyle(IntEnum):
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:56:class VRuleStyle(IntEnum):
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:147:    hrules: HRuleStyle
+/tmp/bugbash_feature-prettytable-cli_rst_for
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+I found the regression point: the RST style is explicitly setting the header separator to the normal dash character instead of the RST-specific equals line.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "header_horizontal_char",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "C": 3,
+  "head_limit": 120
+}
+```
+
+</details>
+
+<details>
+<summary>17 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:162:    header_horizontal_char: str | None
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:226:    _header_horizontal_char: str | None
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:344:            "header_horizontal_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:463:        self._header_horizontal_char = kwargs["header_horizontal_char"]
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:620:            "header_horizontal_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1441:    def header_horizontal_char(self) -> str | None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1446:        header_horizontal_char - single character string used to draw the header
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1448:        return self._header_horizontal_char
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1450:    @header_horizontal_char.setter
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1451:    def header_horizontal_char(self, val: str | None) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1454:            self._validate_option("header_horizontal_char", val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1455:        self._header_horizontal_char = val
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1752:        self.header_horizontal_char = self.horizontal_char
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:1765:        self.header_horizontal_char = None
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2448:            if options["header_horizontal_char"]:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2451:                    "horizontal_char": options["header_horizontal_char"],
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2597:            "_header_horizontal_char",
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "_stringify_hrule|hrule.*header|options\\[\"header\"\\]|header_separator",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "C": 2,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>16 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2042:        if options["header"] and options["use_header_width"]:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2259:        self._hrule = self._stringify_hrule(options)
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2270:        if options["header"]:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2276:            lines.append(self._stringify_hrule(options, where="top_"))
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2290:                lines.append(self._stringify_hrule(options))
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2296:                    self._stringify_hrule(options, where="bottom_"),
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2302:            lines.append(self._stringify_hrule(options, where="bottom_"))
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2315:    def _stringify_hrule(
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2361:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2364:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2385:                bits.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2453:                bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2767:        if options["header"]:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2854:        if options["header"]:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:2962:        if options["header"]:
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py:3011:        if options["header"]:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py (lines 2310-2460)
+
+<details>
+<summary>151 lines</summary>
+
+```
+2310.                 for new_line in old_line.split("\n")
+2311.             ]
+2312. 
+2313.         return "\n".join(lines)
+2314. 
+2315.     def _stringify_hrule(
+2316.         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+2317.     ) -> str:
+2318.         if not options["border"] and not options["preserve_internal_border"]:
+2319.             return ""
+2320.         lpad, rpad = self._get_padding_widths(options)
+2321.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2322.             bits = [options[f"{where}left_junction_char"]]  # type: ignore[literal-required]
+2323.         else:
+2324.             bits = [options["horizontal_char"]]
+2325.         # For tables with no data or fieldnames
+2326.         if not self._field_names:
+2327.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2328.             return "".join(bits)
+2329.         for field, width in zip(self._field_names, self._widths):
+2330.             if options["fields"] and field not in options["fields"]:
+2331.                 continue
+2332. 
+2333.             line = (width + lpad + rpad) * options["horizontal_char"]
+2334. 
+2335.             # If necessary, add column alignment characters (e.g. ":" for Markdown)
+2336.             if self._horizontal_align_char:
+2337.                 if self._align[field] in ("l", "c"):
+2338.                     line = " " + self._horizontal_align_char + line[2:]
+2339.                 if self._align[field] in ("c", "r"):
+2340.                     line = line[:-2] + self._horizontal_align_char + " "
+2341. 
+2342.             bits.append(line)
+2343.             if options["vrules"] == VRuleStyle.ALL:
+2344.                 bits.append(options[f"{where}junction_char"])  # type: ignore[literal-required]
+2345.             else:
+2346.                 bits.append(options["horizontal_char"])
+2347.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2348.             bits.pop()
+2349.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2350. 
+2351.         if options["preserve_internal_border"] and not options["border"]:
+2352.             bits = bits[1:-1]
+2353. 
+2354.         return "".join(bits)
+2355. 
+2356.     def _stringify_title(self, title: str, options: OptionsType) -> str:
+2357.         lines: list[str] = []
+2358.         if options["border"]:
+2359.             if options["vrules"] == VRuleStyle.ALL:
+2360.                 options["vrules"] = VRuleStyle.FRAME
+2361.                 lines.append(self._stringify_hrule(options, "top_"))
+2362.                 options["vrules"] = VRuleStyle.ALL
+2363.             elif options["vrules"] == VRuleStyle.FRAME:
+2364.                 lines.append(self._stringify_hrule(options, "top_"))
+2365.         endpoint = (
+2366.             options["vertical_char"]
+2367.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME)
+2368.             and options["border"]
+2369.             else " "
+2370.         )
+2371.         lpad, rpad = self._get_padding_widths(options)
+2372.         sum_widths = sum([n + lpad + rpad + 1 for n in self._widths])
+2373.         for title_line in title.split("\n"):
+2374.             padded = " " * lpad + title_line + " " * rpad
+2375.             lines.append(
+2376.                 endpoint + self._justify(padded, sum_widths - 1, "c") + endpoint
+2377.             )
+2378.         return "\n".join(lines)
+2379. 
+2380.     def _stringify_header(self, options: OptionsType) -> str:
+2381.         bits: list[str] = []
+2382.         lpad, rpad = self._get_padding_widths(options)
+2383.         if options["border"]:
+2384.             if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+2385.                 bits.append(self._stringify_hrule(options, "top_"))
+2386.                 if options["title"] and options["vrules"] in (
+2387.                     VRuleStyle.ALL,
+2388.                     VRuleStyle.FRAME,
+2389.                 ):
+2390.                     left_j_len = len(self.left_junction_char)
+2391.                     right_j_len = len(self.right_junction_char)
+2392.                     bits[-1] = (
+2393.                         self.left_junction_char
+2394.                         + bits[-1][left_j_len:-right_j_len]
+2395.                         + self.right_junction_char
+2396.                     )
+2397.                 bits.append("\n")
+2398.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2399.                 bits.append(options["vertical_char"])
+2400.             else:
+2401.                 bits.append(" ")
+2402.         # For tables with no data or field names
+2403.         if not self._field_names:
+2404.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2405.                 bits.append(options["vertical_char"])
+2406.             else:
+2407.                 bits.append(" ")
+2408.         for field, width in zip(self._field_names, self._widths):
+2409.             if options["fields"] and field not in options["fields"]:
+2410.                 continue
+2411.             if self._header_style == "cap":
+2412.                 fieldname = field.capitalize()
+2413.             elif self._header_style == "title":
+2414.                 fieldname = field.title()
+2415.             elif self._header_style == "upper":
+2416.                 fieldname = field.upper()
+2417.             elif self._header_style == "lower":
+2418.                 fieldname = field.lower()
+2419.             else:
+2420.                 fieldname = field
+2421.             if _str_block_width(fieldname) > width:
+2422.                 fieldname = fieldname[:width]
+2423.             bits.append(
+2424.                 " " * lpad
+2425.                 + self._justify(fieldname, width, self._align[field])
+2426.                 + " " * rpad
+2427.             )
+2428.             if options["border"] or options["preserve_internal_border"]:
+2429.                 if options["vrules"] == VRuleStyle.ALL:
+2430.                     bits.append(options["vertical_char"])
+2431.                 else:
+2432.                     bits.append(" ")
+2433. 
+2434.         # If only preserve_internal_border is true, then we just appended
+2435.         # a vertical character at the end when we wanted a space
+2436.         if not options["border"] and options["preserve_internal_border"]:
+2437.             bits.pop()
+2438.             bits.append(" ")
+2439.         # If vrules is FRAME, then we just appended a space at the end
+2440.         # of the last field, when we really want a vertical character
+2441.         if options["border"] and options["vrules"] == VRuleStyle.FRAME:
+2442.             bits.pop()
+2443.             bits.append(options["vertical_char"])
+2444.         if (options["border"] or options["preserve_internal_border"]) and options[
+2445.             "hrules"
+2446.         ] != HRuleStyle.NONE:
+2447.             bits.append("\n")
+2448.             if options["header_horizontal_char"]:
+2449.                 header_options = {
+2450.                     **options,
+2451.                     "horizontal_char": options["header_horizontal_char"],
+2452.                 }
+2453.                 bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+2454.             else:
+2455.                 bits.append(self._hrule)
+2456.         return "".join(bits)
+2457. 
+2458.     def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+2459.         import wcwidth
+2460.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py (lines 430-470)
+
+<details>
+<summary>41 lines</summary>
+
+```
+430.         self._vrules = kwargs["vrules"] or VRuleStyle.ALL
+431. 
+432.         self._sortby = kwargs["sortby"] or None
+433.         if kwargs["reversesort"] in (True, False):
+434.             self._reversesort = kwargs["reversesort"]
+435.         else:
+436.             self._reversesort = False
+437.         self._sort_key = kwargs["sort_key"] or (lambda x: x)
+438.         self._row_filter = kwargs["row_filter"] or (lambda x: True)
+439. 
+440.         if kwargs["escape_data"] in (True, False):
+441.             self._escape_data = kwargs["escape_data"]
+442.         else:
+443.             self._escape_data = True
+444.         if kwargs["escape_header"] in (True, False):
+445.             self._escape_header = kwargs["escape_header"]
+446.         else:
+447.             self._escape_header = True
+448. 
+449.         self._column_specific_args()
+450. 
+451.         self._min_table_width = kwargs["min_table_width"] or None
+452.         self._max_table_width = kwargs["max_table_width"] or None
+453.         if kwargs["padding_width"] is None:
+454.             self._padding_width = 1
+455.         else:
+456.             self._padding_width = kwargs["padding_width"]
+457.         self._left_padding_width = kwargs["left_padding_width"] or None
+458.         self._right_padding_width = kwargs["right_padding_width"] or None
+459. 
+460.         self._vertical_char = kwargs["vertical_char"] or "|"
+461.         self._horizontal_char = kwargs["horizontal_char"] or "-"
+462.         self._horizontal_align_char = kwargs["horizontal_align_char"]
+463.         self._header_horizontal_char = kwargs["header_horizontal_char"]
+464.         self._junction_char = kwargs["junction_char"] or "+"
+465.         self._top_junction_char = kwargs["top_junction_char"]
+466.         self._bottom_junction_char = kwargs["bottom_junction_char"]
+467.         self._right_junction_char = kwargs["right_junction_char"]
+468.         self._left_junction_char = kwargs["left_junction_char"]
+469.         self._top_right_junction_char = kwargs["top_right_junction_char"]
+470.         self._top_left_junction_char = kwargs["top_left_junction_char"]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py (lines 1380-1465)
+
+<details>
+<summary>86 lines</summary>
+
+```
+1380. 
+1381.     @property
+1382.     def right_padding_width(self) -> int | None:
+1383.         """The number of empty spaces between a column's right edge and its content
+1384. 
+1385.         Arguments:
+1386. 
+1387.         right_padding - number of spaces, must be a positive integer"""
+1388.         return self._right_padding_width
+1389. 
+1390.     @right_padding_width.setter
+1391.     def right_padding_width(self, val: int) -> None:
+1392.         self._validate_option("right_padding_width", val)
+1393.         self._right_padding_width = val
+1394. 
+1395.     @property
+1396.     def vertical_char(self) -> str:
+1397.         """The character used when printing table borders to draw vertical lines
+1398. 
+1399.         Arguments:
+1400. 
+1401.         vertical_char - single character string used to draw vertical lines"""
+1402.         return self._vertical_char
+1403. 
+1404.     @vertical_char.setter
+1405.     def vertical_char(self, val: str) -> None:
+1406.         val = str(val)
+1407.         self._validate_option("vertical_char", val)
+1408.         self._vertical_char = val
+1409. 
+1410.     @property
+1411.     def horizontal_char(self) -> str:
+1412.         """The character used when printing table borders to draw horizontal lines
+1413. 
+1414.         Arguments:
+1415. 
+1416.         horizontal_char - single character string used to draw horizontal lines"""
+1417.         return self._horizontal_char
+1418. 
+1419.     @horizontal_char.setter
+1420.     def horizontal_char(self, val: str) -> None:
+1421.         val = str(val)
+1422.         self._validate_option("horizontal_char", val)
+1423.         self._horizontal_char = val
+1424. 
+1425.     @property
+1426.     def horizontal_align_char(self) -> str:
+1427.         """The character used to indicate column alignment in horizontal lines
+1428. 
+1429.         Arguments:
+1430. 
+1431.         horizontal_align_char - single character string used to indicate alignment"""
+1432.         return self._horizontal_align_char or self.junction_char
+1433. 
+1434.     @horizontal_align_char.setter
+1435.     def horizontal_align_char(self, val: str) -> None:
+1436.         val = str(val)
+1437.         self._validate_option("horizontal_align_char", val)
+1438.         self._horizontal_align_char = val
+1439. 
+1440.     @property
+1441.     def header_horizontal_char(self) -> str | None:
+1442.         """The character used when printing the header separator line
+1443. 
+1444.         Arguments:
+1445. 
+1446.         header_horizontal_char - single character string used to draw the header
+1447.         separator, or None to use the same as horizontal_char"""
+1448.         return self._header_horizontal_char
+1449. 
+1450.     @header_horizontal_char.setter
+1451.     def header_horizontal_char(self, val: str | None) -> None:
+1452.         if val is not None:
+1453.             val = str(val)
+1454.             self._validate_option("header_horizontal_char", val)
+1455.         self._header_horizontal_char = val
+1456. 
+1457.     @property
+1458.     def junction_char(self) -> str:
+1459.         """The character used when printing table borders to draw line junctions
+1460. 
+1461.         Arguments:
+1462. 
+1463.         junction_char - single character string used to draw line junctions"""
+1464.         return self._junction_char
+1465.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### 💬 Copilot
+
+I’ve got the likely one-line regression and am confirming it against the RST-specific test slice now.
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Run RST regression tests**
+
+$ docker exec bugbash-66323679 bash -lc 'cd /repo && python3 -m pytest tests/test_rst.py::test_rst_header_uses_equals tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs'
+
+<details>
+<summary>34 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-7.1.0, lazy-fixtures-1.4.0
+collecting ... collected 5 items
+
+tests/test_rst.py::test_rst_header_uses_equals FAILED
+
+=================================== FAILURES ===================================
+_________________________ test_rst_header_uses_equals __________________________
+
+helper_table = +---+---------+---------+---------+
+|   | Field 1 | Field 2 | Field 3 |
++---+---------+---------+---------+
+| 1 | valu...|  value6 |
++---+---------+---------+---------+
+| 7 | value 7 |  value8 |  value9 |
++---+---------+---------+---------+
+
+    def test_rst_header_uses_equals(helper_table: PrettyTable) -> None:
+        # Arrange
+        helper_table.set_style(TableStyle.RST)
+    
+        # Act
+        result = helper_table.get_string()
+    
+        # Assert
+        lines = result.splitlines()
+        # The header separator (line after header row) should use "="
+        header_sep = lines[2]
+>       assert "=" in header_sep
+E       AssertionError: assert '=' in '+---+---------+---------+---------+'
+
+tests/test_rst.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rst.py::test_rst_header_uses_equals - AssertionError: asser...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.09s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py\n@@\n     def _set_rst_style(self) -> None:\n         self.header = True\n         self.border = True\n         self._hrules = HRuleStyle.ALL\n@@\n         self.vertical_char = \"|\"\n         self.junction_char = \"+\"\n         self.horizontal_char = \"-\"\n         self._horizontal_align_char = None\n-        self.header_horizontal_char = self.horizontal_char\n+        self.header_horizontal_char = \"=\"\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### 💬 Copilot
+
+The fix is in; I’m validating both the reported RST cases and the broader test suite now.
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `bash`
+
+**Re-run RST tests**
+
+$ docker exec bugbash-66323679 bash -lc 'cd /repo && python3 -m pytest tests/test_rst.py::test_rst_header_uses_equals tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs'
+
+<details>
+<summary>14 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-7.1.0, lazy-fixtures-1.4.0
+collecting ... collected 5 items
+
+tests/test_rst.py::test_rst_header_uses_equals PASSED
+tests/test_rst.py::test_rst_output_with_fields PASSED
+tests/test_rst.py::test_rst_output_with_multiline_title PASSED
+tests/test_style.py::TestStyle::test_style[RST] PASSED
+tests/test_style.py::TestStyle::test_style_reset[RST] PASSED
+
+============================== 5 passed in 0.04s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-66323679 bash -lc 'cd /repo && python3 -m pytest -q'
+
+<details>
+<summary>7 lines</summary>
+
+```
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+........................................................................ [ 86%]
+.............................................                            [100%]
+333 passed in 0.61s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### ✅ `sql`
+
+**Mark todo done**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Mark todo done",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'fix-rst-header-separator';"
+}
+```
+
+</details>
+
+```
+1 row(s) updated.
+```
+
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-value_swap-3ff9c0b6_goldeneye_dxiy69zi/repo && git --no-pager diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index 268a5b3..b429d54 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -1749,7 +1749,7 @@ class PrettyTable:
+         self.junction_char = "+"
+         self.horizontal_char = "-"
+         self._horizontal_align_char = None
+-        self.header_horizontal_char = self.horizontal_char
++        self.header_horizontal_char = "="
+ 
+     def _set_default_style(self) -> None:
+         self.header = True
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 18s</sub>
+
+### 💬 Copilot
+
+Fixed the regression: `TableStyle.RST` now restores the distinct `=` header separator instead of reusing the normal `-` rule. The change is the minimal one-line correction in `src/prettytable/prettytable.py`, so RST tables are rendered correctly again for Sphinx/docutils.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
